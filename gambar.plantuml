@@ -1,0 +1,226 @@
+@startuml Olsera_POS_UseCase_Engineering_SuperDetail
+left to right direction
+skinparam dpi 180
+skinparam packageStyle rect
+skinparam usecaseFontSize 12
+skinparam actorStyle awesome
+
+actor Admin
+actor Kasir
+actor Sistem
+actor Pelanggan
+
+' =====================================================================
+' ADMIN MANAGEMENT
+' =====================================================================
+rectangle "ADMIN MANAGEMENT (Backend Panel)" {
+
+  rectangle "Account & Security" {
+    usecase UC01 as "Kelola Akun\n(login/logout/reset password/token)"
+    usecase UC02 as "Kelola Role & Hak Akses\n(permission granular per modul)"
+    usecase UC02A as "2FA / OTP Management"
+    usecase UC02B as "Session Tracking per Device"
+    usecase UC02C as "Login Activity Log"
+  }
+
+  rectangle "Master Data" {
+    usecase UC03 as "CRUD Produk"
+    usecase UC03A as "Generate SKU Otomatis"
+    usecase UC03B as "Import Produk via Excel"
+    usecase UC04 as "Kelola Varian Produk"
+    usecase UC05 as "Kelola Kategori"
+    usecase UC06 as "Kelola Supplier"
+    usecase UC06A as "Supplier Payment Terms"
+  }
+
+  rectangle "Inventory System" {
+    usecase UC07 as "Purchase Order / Stock Masuk"
+    usecase UC07A as "Approval PO (Multi-level)"
+    usecase UC07B as "Receive Item / Partial Receive"
+    usecase UC08 as "Penyesuaian Stok"
+    usecase UC08A as "Audit Stok Fisik"
+    usecase UC17 as "Laporan Stok & Reorder Point"
+  }
+
+  rectangle "Outlet & System Settings" {
+    usecase UC09 as "Kelola Outlet / Multi-Outlet"
+    usecase UC09A as "Sync Harga Antar Outlet"
+    usecase UC10 as "Harga & Promo"
+    usecase UC11 as "Pajak & Diskon"
+    usecase UC12 as "Metode Pembayaran"
+    usecase UC13 as "Kelola Pengguna (kasir)"
+    usecase UC14 as "Pengaturan Toko & Template Struk"
+    usecase UC14A as "Custom Logo, Header/Footer Struk"
+    usecase UC14B as "API Key / Webhook Management"
+  }
+
+  rectangle "Reporting & Logs" {
+    usecase UC15 as "Laporan Penjualan"
+    usecase UC16 as "Export Laporan (PDF/Excel)"
+    usecase UC18 as "Audit Log / Activity Trail"
+    usecase UC19 as "Tutup Buka Hari Keuangan\n(Z-Report & X-Report)"
+    usecase UC20 as "Backup & Restore Sistem"
+  }
+}
+
+' =====================================================================
+' POS FRONTEND / KASIR
+' =====================================================================
+rectangle "POS / KASIR FLOW (Frontend POS/WebPOS)" {
+
+  rectangle "Shift & Session Control" {
+    usecase UC21 as "Login Kasir"
+    usecase UC22 as "Buka Shift / Tutup Shift"
+    usecase UC22A as "Kas Masuk/Kas Keluar"
+    usecase UC22B as "Hitung Laci Kas"
+  }
+
+  rectangle "Order Processing" {
+    usecase UC23 as "Scan Barcode / Cari Produk"
+    usecase UC24 as "Tambah Produk ke Keranjang"
+    usecase UC25 as "Edit Item (qty, harga custom, catatan)"
+    usecase UC26 as "Terapkan Diskon (item/pesanan)"
+    usecase UC27 as "Penerapan Pajak"
+    usecase UC34 as "Suspend & Restore Order"
+  }
+
+  rectangle "Payment Flow" {
+    usecase UC28 as "Split Payment"
+    usecase UC29 as "Pilih Metode Pembayaran"
+    usecase UC30 as "Proses Pembayaran"
+    usecase UC31 as "Cetak Struk"
+    usecase UC32 as "E-Struk (Email/SMS)"
+    usecase UC36 as "Void Transaksi"
+  }
+
+  rectangle "After-Sales" {
+    usecase UC33 as "Refund / Retur Barang"
+    usecase UC37 as "History Transaksi"
+    usecase UC38 as "Kontrol Cash Drawer"
+    usecase UC39 as "Shortcut Keyboard"
+  }
+}
+
+' =====================================================================
+' SYSTEM AUTOMATION
+' =====================================================================
+rectangle "SYSTEM AUTOMATION (Background Jobs / Event Listener)" {
+  usecase UC40 as "Auto Hitung Subtotal / Pajak / Total"
+  usecase UC41 as "Generate Invoice + Running Number"
+  usecase UC42 as "Update Stok Otomatis"
+  usecase UC43 as "Sinkronisasi Multi-Outlet"
+  usecase UC44 as "Scheduled Report & Auto Email"
+  usecase UC45 as "Rekonsiliasi Shift"
+  usecase UC46 as "Offline Queue & Retry Sync"
+  usecase UC47 as "Webhook/API Integrasi"
+  usecase UC48 as "Audit & Logging Engine"
+  usecase UC48A as "Error Tracking / Retry Job"
+}
+
+' =====================================================================
+' CUSTOMER EXPERIENCE
+' =====================================================================
+rectangle "PELANGGAN (Customer Experience)" {
+  usecase UC49 as "Profil Pelanggan & Loyalty"
+  usecase UC50 as "Redeem / Tambah Poin"
+  usecase UC51 as "Lihat e-Struk"
+  usecase UC51A as "Riwayat Pembelian"
+}
+
+' =====================================================================
+' ACTOR RELATIONSHIPS
+' =====================================================================
+
+Admin --> UC01
+Admin --> UC02
+Admin --> UC02A
+Admin --> UC02B
+Admin --> UC02C
+Admin --> UC03
+Admin --> UC03A
+Admin --> UC03B
+Admin --> UC04
+Admin --> UC05
+Admin --> UC06
+Admin --> UC06A
+Admin --> UC07
+Admin --> UC07A
+Admin --> UC07B
+Admin --> UC08
+Admin --> UC08A
+Admin --> UC09
+Admin --> UC09A
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC14A
+Admin --> UC14B
+Admin --> UC15
+Admin --> UC16
+Admin --> UC17
+Admin --> UC18
+Admin --> UC19
+Admin --> UC20
+
+Kasir --> UC21
+Kasir --> UC22
+Kasir --> UC22A
+Kasir --> UC22B
+Kasir --> UC23
+Kasir --> UC24
+Kasir --> UC25
+Kasir --> UC26
+Kasir --> UC27
+Kasir --> UC28
+Kasir --> UC29
+Kasir --> UC30
+Kasir --> UC31
+Kasir --> UC32
+Kasir --> UC33
+Kasir --> UC34
+Kasir --> UC36
+Kasir --> UC37
+Kasir --> UC38
+Kasir --> UC39
+
+Sistem --> UC40
+Sistem --> UC41
+Sistem --> UC42
+Sistem --> UC43
+Sistem --> UC44
+Sistem --> UC45
+Sistem --> UC46
+Sistem --> UC47
+Sistem --> UC48
+Sistem --> UC48A
+
+Pelanggan --> UC49
+Pelanggan --> UC50
+Pelanggan --> UC51
+Pelanggan --> UC51A
+
+' =====================================================================
+' INCLUDE / EXTEND
+' =====================================================================
+
+UC30 .> UC40 : <<include>>
+UC30 .> UC41 : <<include>>
+UC30 .> UC42 : <<include>>
+UC30 .> UC31 : <<include>>
+
+UC33 .> UC42 : <<include>>
+UC22 .> UC45 : <<include>>
+UC46 .> UC42 : <<include>>
+
+UC28 .> UC29 : <<extend>>
+
+UC03 .> UC03B : <<extend>>
+UC07 .> UC07A : <<extend>>
+UC07 .> UC07B : <<include>>
+
+UC14 .> UC14A : <<extend>>
+UC14 .> UC14B : <<extend>>
+
+@enduml
